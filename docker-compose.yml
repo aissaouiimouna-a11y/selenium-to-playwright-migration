@@ -1,0 +1,13 @@
+﻿services:
+  playwright-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: selenium-migration-tests
+    ipc: host
+    ports:
+      - "9323:9323"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npx playwright test --project=chromium
